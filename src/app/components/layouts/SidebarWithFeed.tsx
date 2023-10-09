@@ -92,13 +92,13 @@ const SidebarWithFeed = ({ children }: any) => {
 
                   <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-gray-900 px-6 ring-1 ring-white/10">
                     <div className="flex h-16 shrink-0 items-center">
-                      <Image
+                      {/* <Image
                         className="h-8 w-auto"
                         src="/next.svg"
                         alt="Your Company"
                         height={32}
                         width={32}
-                      />
+                      /> */}
                     </div>
                     <nav className="flex flex-1 flex-col">
                       <ul
@@ -170,13 +170,13 @@ const SidebarWithFeed = ({ children }: any) => {
         <div className="hidden xl:fixed xl:inset-y-0 xl:z-50 xl:flex xl:w-72 xl:flex-col">
           <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-black/10 px-6 ring-1 ring-white/5">
             <div className="flex h-16 shrink-0 items-center">
-              <Image
+              {/* <Image
                 className="h-8 w-auto"
                 src="/next.svg"
                 alt="Your Company"
                 height={32}
                 width={32}
-              />
+              /> */}
             </div>
             <nav className="flex flex-1 flex-col">
               <ul
@@ -237,15 +237,6 @@ const SidebarWithFeed = ({ children }: any) => {
                     ))}
                   </ul>
                 </li>
-                <li className="mt-auto">
-                  <div className="mb-4 flex justify-center">
-                    <ConnectButton
-                      showBalance={false}
-                      chainStatus="none"
-                      accountStatus="full"
-                    />
-                  </div>
-                </li>
               </ul>
             </nav>
           </div>
@@ -264,32 +255,11 @@ const SidebarWithFeed = ({ children }: any) => {
               />
             </button>
 
-            <div className="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
-              <form
-                className="flex flex-1"
-                action="#"
-                method="GET"
-              >
-                <label
-                  htmlFor="search-field"
-                  className="sr-only"
-                >
-                  Search
-                </label>
-                <div className="relative w-full">
-                  <MagnifyingGlassIcon
-                    className="pointer-events-none absolute inset-y-0 left-0 h-full w-5 text-gray-500"
-                    aria-hidden="true"
-                  />
-                  <input
-                    id="search-field"
-                    className="block h-full w-full border-0 bg-transparent py-0 pl-8 pr-0 text-white focus:ring-0 sm:text-sm"
-                    placeholder="Search..."
-                    type="search"
-                    name="search"
-                  />
-                </div>
-              </form>
+            <div className="flex flex-1 justify-end items-center gap-x-4 self-stretch lg:gap-x-6">
+              <ConnectButton
+                chainStatus="none"
+                accountStatus="full"
+              />
             </div>
           </div>
           <main className="lg:pr-96">{children}</main>
@@ -315,13 +285,13 @@ const SidebarWithFeed = ({ children }: any) => {
                   className="px-4 py-4 sm:px-6 lg:px-8"
                 >
                   <div className="flex items-center gap-x-3">
-                    <Image
+                    {/* <Image
                       className="h-6 w-6 flex-none rounded-full bg-gray-800"
                       src="/next.svg"
                       alt=""
                       height={32}
                       width={32}
-                    />
+                    /> */}
                     <h3 className="flex-auto truncate text-sm font-semibold leading-6 text-white">
                       {item.user.name}
                     </h3>
