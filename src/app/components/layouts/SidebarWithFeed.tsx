@@ -270,7 +270,7 @@ const SidebarWithFeed = ({ children }: any) => {
               </h2>
               <a
                 href="#"
-                className="text-sm font-semibold leading-6 text-indigo-400"
+                className="text-sm font-semibold leading-6 text-blue-400"
               >
                 View all
               </a>
