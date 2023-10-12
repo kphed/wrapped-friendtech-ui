@@ -1,10 +1,5 @@
-import PropTypes from 'prop-types';
-
 import Stack from '@mui/material/Stack';
-
 import NavList from './nav-list';
-
-// ----------------------------------------------------------------------
 
 export default function NavDesktop({ data }) {
   return (
@@ -15,7 +10,3 @@ export default function NavDesktop({ data }) {
     </Stack>
   );
 }
-
-NavDesktop.propTypes = {
-  data: PropTypes.array,
-};

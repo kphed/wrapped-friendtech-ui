@@ -1,22 +1,15 @@
-import PropTypes from 'prop-types';
 import { useState, useEffect, useCallback } from 'react';
-
 import Fade from '@mui/material/Fade';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Portal from '@mui/material/Portal';
 import { useTheme } from '@mui/material/styles';
 import ListSubheader from '@mui/material/ListSubheader';
-
 import { usePathname } from 'src/routes/hooks';
 import { useActiveLink } from 'src/routes/hooks/use-active-link';
-
 import { paper } from 'src/theme/css';
-
 import { HEADER } from '../../../config-layout';
 import { NavItem, NavItemDashboard } from './nav-item';
-
-// ----------------------------------------------------------------------
 
 export default function NavList({ data }) {
   const theme = useTheme();
@@ -31,7 +24,6 @@ export default function NavList({ data }) {
     if (openMenu) {
       handleCloseMenu();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
   const handleOpenMenu = useCallback(() => {
@@ -50,13 +42,10 @@ export default function NavList({ data }) {
         open={openMenu}
         onMouseEnter={handleOpenMenu}
         onMouseLeave={handleCloseMenu}
-        //
         title={data.title}
         path={data.path}
-        //
         hasChild={!!data.children}
         externalLink={data.path.includes('http')}
-        //
         active={active}
       />
 
@@ -92,19 +81,8 @@ export default function NavList({ data }) {
   );
 }
 
-NavList.propTypes = {
-  data: PropTypes.shape({
-    path: PropTypes.string,
-    title: PropTypes.string,
-    children: PropTypes.array,
-  }),
-};
-
-// ----------------------------------------------------------------------
-
 function NavSubList({ data, subheader, sx, ...other }) {
   const pathname = usePathname();
-
   const dashboard = subheader === 'Dashboard';
 
   return (
@@ -150,9 +128,3 @@ function NavSubList({ data, subheader, sx, ...other }) {
     </Stack>
   );
 }
-
-NavSubList.propTypes = {
-  data: PropTypes.array,
-  subheader: PropTypes.string,
-  sx: PropTypes.object,
-};

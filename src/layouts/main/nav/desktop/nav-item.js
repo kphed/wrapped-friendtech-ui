@@ -1,18 +1,13 @@
 import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 import { forwardRef } from 'react';
-
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import { styled } from '@mui/material/styles';
 import CardActionArea from '@mui/material/CardActionArea';
 import ListItemButton from '@mui/material/ListItemButton';
-
 import { RouterLink } from 'src/routes/components';
-
 import Iconify from 'src/components/iconify';
-
-// ----------------------------------------------------------------------
 
 export const NavItem = forwardRef(
   ({ title, path, open, active, hasChild, externalLink, subItem, ...other }, ref) => {
@@ -51,18 +46,6 @@ export const NavItem = forwardRef(
     );
   }
 );
-
-NavItem.propTypes = {
-  title: PropTypes.string,
-  path: PropTypes.string,
-  open: PropTypes.bool,
-  active: PropTypes.bool,
-  subItem: PropTypes.bool,
-  hasChild: PropTypes.bool,
-  externalLink: PropTypes.bool,
-};
-
-// ----------------------------------------------------------------------
 
 const StyledNavItem = styled(ListItemButton, {
   shouldForwardProp: (prop) => prop !== 'active' && prop !== 'subItem',
@@ -177,8 +160,3 @@ export function NavItemDashboard({ path, sx, ...other }) {
     </Link>
   );
 }
-
-NavItemDashboard.propTypes = {
-  path: PropTypes.string,
-  sx: PropTypes.object,
-};

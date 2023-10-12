@@ -47,23 +47,14 @@ const defaultFilters = {
 
 export default function ProductShopView() {
   const settings = useSettingsContext();
-
   const checkout = useCheckoutContext();
-
   const openFilters = useBoolean();
-
   const [sortBy, setSortBy] = useState('featured');
-
   const [searchQuery, setSearchQuery] = useState('');
-
   const debouncedQuery = useDebounce(searchQuery);
-
   const [filters, setFilters] = useState(defaultFilters);
-
   const { products, productsLoading, productsEmpty } = useGetProducts();
-
   const { searchResults, searchLoading } = useSearchProducts(debouncedQuery);
-
   const handleFilters = useCallback((name, value) => {
     setFilters((prevState) => ({
       ...prevState,
@@ -149,20 +140,10 @@ export default function ProductShopView() {
     <Container
       maxWidth={settings.themeStretch ? false : 'lg'}
       sx={{
+        pt: 15,
         mb: 15,
       }}
     >
-      <CartIcon totalItems={checkout.totalItems} />
-
-      <Typography
-        variant="h4"
-        sx={{
-          my: { xs: 3, md: 5 },
-        }}
-      >
-        Shop
-      </Typography>
-
       <Stack
         spacing={2.5}
         sx={{
@@ -180,8 +161,6 @@ export default function ProductShopView() {
     </Container>
   );
 }
-
-// ----------------------------------------------------------------------
 
 function applyFilter({ inputData, filters, sortBy }) {
   const { gender, category, colors, priceRange, rating } = filters;
